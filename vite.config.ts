@@ -8,7 +8,16 @@ export default defineConfig({
   server: { proxy: { '/handover': 'http://localhost:3000', '/sample': 'http://localhost:3000' } },
   test: {
     root: '.',
-    include: ['test/**/*.test.{ts,tsx}'],
+    projects: [
+      {
+        extends: true,
+        test: { name: 'server', include: ['test/server/**/*.test.ts'], environment: 'node' },
+      },
+      {
+        extends: true,
+        test: { name: 'client', include: ['test/client/**/*.test.tsx'], environment: 'jsdom' },
+      },
+    ],
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/main.{ts,tsx}'],
