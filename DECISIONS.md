@@ -58,6 +58,7 @@ I used Claude Code for the plan, the code, and the tests. It helped most with sp
 - **Two uncached runs can differ slightly.** Labels came back with small differences in topic or concerns. The code checks absorb the ones I found, but not every possible one.
 - **A translation can be wrong in ways code cannot see.** Numbers and names are checked. Meaning is not, which is why the original is one click away.
 - **A written log has no recorded status.** If the model misreads one as resolved, no system record can overrule it.
+- **Highlights use a fixed English word list.** Amounts, times, dates, and rooms are marked in any new entry. Problem phrases are marked only if they are on the list. The text itself is always shown in full.
 - **Undated written logs** are kept and flagged, and treated as the oldest entries.
 - **Real guest data** needs a data agreement with the model provider first.
 
@@ -66,7 +67,8 @@ I used Claude Code for the plan, the code, and the tests. It helped most with sp
 1. Build a labeled set of messy logs in several languages and measure missed issues on every prompt change.
 2. Store labels per hotel and night, so restarts and repeat requests stay consistent.
 3. Let the morning manager mark an item as wrong or done, and feed that into the next night.
-4. Add a second model provider and alerts for failed or flagged handovers.
+4. Let the model pick the phrases to highlight, and keep only those that appear word for word in the text shown.
+5. Add a second model provider and alerts for failed or flagged handovers.
 
 ## What surprised me
 
