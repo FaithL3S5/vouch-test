@@ -167,8 +167,10 @@ describe('POST /handover when the model fails', () => {
   });
 });
 
-it('GET /sample returns the supplied feed', async () => {
-  const { body } = await request(app.getHttpServer()).get('/sample').expect(200);
+it('GET /sample returns a body that POST /handover accepts', async () => {
+  const { body } = await request(app.getHttpServer())
+    .get('/sample?morningDate=2026-05-30')
+    .expect(200);
   expect(body.events).toHaveLength(26);
-  expect(body.proseText).toContain('Night logs');
+  await post(body).expect(200);
 });
