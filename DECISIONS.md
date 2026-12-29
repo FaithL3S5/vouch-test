@@ -33,7 +33,7 @@ I chose a model because the brief promises unseen text in any language. Rules wr
 - Code splits every issue by room. Fixing one room never closes another.
 - Code joins open reporting and deposit matters for the same room, even when the model named them differently.
 - An update that names no room cannot close a room's issue. It stays open with a flag.
-- The state comes from the timeline: when the issue first opened, and whether the latest update closed it. "Tonight" means after 07:00 on the previous morning.
+- The state comes from the timeline: when the issue first opened and whether the latest update closed it. "Tonight" means after 07:00 on the previous morning.
 - A settled issue that opens again is marked as reopened. Room 312 is the example: charged, recorded as settled, then disputed.
 
 ## Grounding
@@ -69,7 +69,7 @@ What I saw on the supplied data:
 
 When the coffee machine is read as a remark, it appears under "Earlier nights, nothing left to do". The entry and its source are still there, under the wrong heading.
 
-Code checks limit the damage: an event recorded as open cannot be closed by the model, and every entry stays visible. They do not make the labels themselves consistent. The written log is the most exposed part because it has no recorded status to check against.
+Code checks limit the damage: an event recorded as open cannot be closed by the model and every entry stays visible. They do not make the labels themselves consistent. The written log is the most exposed part because it has no recorded status to check against.
 
 To fix it properly, I would:
 
@@ -83,17 +83,17 @@ To fix it properly, I would:
 - **A translation can be wrong in ways code cannot see.** Numbers and names are checked. Meaning is not, which is why the original is one click away.
 - **A written log has no recorded status.** If the model misreads one as resolved, no system record can overrule it.
 - **Highlights use a fixed English word list.** Amounts, times, dates, and rooms are marked in any new entry. Problem phrases are marked only if they are on the list. The text itself is always shown in full.
-- **Undated written logs** are kept and flagged, and treated as the oldest entries.
+- **Undated written logs** are kept with a flag and treated as the oldest entries.
 - **Real guest data** needs a data agreement with the model provider first.
 
 ## Hours 3 to 6
 
 1. Build a labeled set of messy logs in several languages and measure missed issues on every prompt change.
 2. Store labels and compare repeated answers, as described under the main weakness.
-3. Let the morning manager mark an item as wrong or done, and feed that into the next night.
-4. Let the model pick the phrases to highlight, and keep only those that appear word for word in the text shown.
+3. Let the morning manager mark an item as wrong or done and feed that into the next night.
+4. Let the model pick the phrases to highlight and keep only those that appear word for word in the text shown.
 5. Add a second model provider and alerts for failed or flagged handovers.
 
 ## What surprised me
 
-The coffee machine. The relief staff mentioned it in a goodbye line, the model filed that line as small talk, and my code hid small talk. A real fault vanished without any error. Every entry is now shown, yet the model still files this one as a remark on some runs. One casual sentence turned out to be harder than the Chinese entries.
+The coffee machine. The relief staff mentioned it in a goodbye line, the model filed that line as small talk, and my code hid small talk. A real fault vanished without any error. Every entry is now shown, yet the model still files this one as a remark on some runs. One casual sentence is the entry I could not make reliable.
