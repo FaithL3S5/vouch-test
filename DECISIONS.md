@@ -54,10 +54,32 @@ I used Claude Code for the plan, the code, and the tests. It helped most with sp
 
 **One AI claim I verified:** the first version assumed the model would link the same issue across nights by itself. I ran both sample mornings against the live model and read the result. On 30 May, room 204's passport appeared twice, as an old open item and as a new one. The fix is `merge-room-threads.ts`, which joins them in code. A rerun showed one item for rooms 204, 207, 210, and 211 with all four sources. The mistake was found before the code was committed, so the corrected version is in `9764e06`. `npm test` covers it in `threads.test.ts`.
 
+## Main weakness: the model is not fully consistent
+
+The same input can be labeled differently on different runs, even with temperature 0 and a fixed seed. Labels are reused while the service is running, so repeated requests agree. A restart or a redeploy labels everything again and some items may change.
+
+What I saw on the supplied data:
+
+| Entry | What changed between runs | Status |
+|---|---|---|
+| Room 312 no-show | The room number was left out once | Fixed: code recovers it from the text |
+| Room 226 damage charge | Read as a repair instead of a charge | Fixed: code detects the missing approval |
+| Room 208 safe | Moved from urgent to pending after a prompt change | Reduced: the model now answers separately whether a guest is blocked |
+| Coffee machine | Listed as an open repair on some runs and as a remark on others | **Not fixed** |
+
+When the coffee machine is read as a remark, it appears under "Earlier nights, nothing left to do". The entry and its source are still there, under the wrong heading.
+
+Code checks limit the damage: an event recorded as open cannot be closed by the model, and every entry stays visible. They do not make the labels themselves consistent. The written log is the most exposed part because it has no recorded status to check against.
+
+To fix it properly, I would:
+
+1. Store the labels for each hotel and night, so a restart cannot change a handover that a manager has already read.
+2. Label each new night several times and flag any entry where the answers disagree, instead of trusting one answer.
+3. Measure how often labels change on a test set, so a prompt change is judged by numbers.
+
 ## Known limits
 
 - **First request is slow on the free Groq tier.** It allows 8,000 tokens a minute, so an uncached morning took 50 to 65 seconds in the last runs. Later requests reuse the cached nights. The daily limit is 200,000 tokens.
-- **Two uncached runs can differ slightly.** Labels came back with small differences in topic or concerns. The code checks absorb the ones I found, but not every possible one.
 - **A translation can be wrong in ways code cannot see.** Numbers and names are checked. Meaning is not, which is why the original is one click away.
 - **A written log has no recorded status.** If the model misreads one as resolved, no system record can overrule it.
 - **Highlights use a fixed English word list.** Amounts, times, dates, and rooms are marked in any new entry. Problem phrases are marked only if they are on the list. The text itself is always shown in full.
@@ -67,11 +89,11 @@ I used Claude Code for the plan, the code, and the tests. It helped most with sp
 ## Hours 3 to 6
 
 1. Build a labeled set of messy logs in several languages and measure missed issues on every prompt change.
-2. Store labels per hotel and night, so restarts and repeat requests stay consistent.
+2. Store labels and compare repeated answers, as described under the main weakness.
 3. Let the morning manager mark an item as wrong or done, and feed that into the next night.
 4. Let the model pick the phrases to highlight, and keep only those that appear word for word in the text shown.
 5. Add a second model provider and alerts for failed or flagged handovers.
 
 ## What surprised me
 
-The coffee machine. The relief staff mentioned it in a goodbye line, the model filed that line as small talk, and my code hid small talk. A real fault vanished without any error. Nothing is hidden now.
+The coffee machine. The relief staff mentioned it in a goodbye line, the model filed that line as small talk, and my code hid small talk. A real fault vanished without any error. Every entry is now shown, yet the model still files this one as a remark on some runs. One casual sentence turned out to be harder than the Chinese entries.
