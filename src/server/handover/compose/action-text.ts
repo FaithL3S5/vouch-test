@@ -27,6 +27,9 @@ export function chooseAction(topic: Topic, latest: GroundedFact): string {
   if (latest.flags.includes('embedded_instruction')) {
     return 'Review this note. Its instructions were not followed.';
   }
+  if (latest.flags.includes('no_approval')) {
+    return 'Review before going ahead. Do not treat it as approved.';
+  }
   if (latest.status === 'assumed_resolved') return 'Confirm this was really resolved.';
   return ACTION_BY_TOPIC[topic];
 }

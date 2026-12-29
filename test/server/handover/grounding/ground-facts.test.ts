@@ -86,6 +86,12 @@ describe('groundFacts', () => {
     expect(facts.at(-1)!.rooms).toEqual(rooms);
   });
 
+  it('flags a missing approval and missing photos even when the model does not', () => {
+    const text = 'Charge SGD 500. No photos were taken and there is no manager approval.';
+    const fact = groundOne({ text }, { quote: text, concerns: [] });
+    expect(fact.flags).toEqual(['no_approval', 'missing_evidence']);
+  });
+
   it('keeps only concerns that the wording supports', () => {
     const fact = groundOne({}, { concerns: ['no_approval', 'missing_detail'] });
     expect(fact.flags).toEqual(['missing_detail']);

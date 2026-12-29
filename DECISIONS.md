@@ -1,6 +1,8 @@
 # Decisions
 
-Worked on 2026-12-29, started at 11:51 (UTC+7).
+Worked on 2026-12-29 from 11:51 to 13:51 (UTC+7). Three things came after that: the deployment, the live checks, and one fix they led to. The model read room 226's damage charge as a repair, so the "not approved" warning dropped out of its action. Code now detects missing approval from the text itself.
+
+Live at https://vouch-test-production-34d99b76.up.railway.app/
 
 ## What I built
 

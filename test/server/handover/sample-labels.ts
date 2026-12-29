@@ -46,7 +46,7 @@ const LABELS_BY_TEXT: [RegExp, Label][] = [
       isTranslated: true,
     },
   ],
-  [/cracked basin/, { issue: 'basin', topic: 'charge_decision', status: 'open' }],
+  [/cracked basin/, { issue: 'basin', topic: 'maintenance', status: 'open' }],
   [/^Holding a parcel/, { issue: 'parcel', topic: 'held_item', status: 'open' }],
 ];
 
